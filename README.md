@@ -1,303 +1,293 @@
-# 🏠 House Price Prediction Streamlit App
+# 🏠 House Price Prediction using Machine Learning
 
-A beginner-friendly machine learning web application that predicts house prices using **Multiple Linear Regression**.  
-The project is built with **Python, Pandas, Scikit-learn, and Streamlit**.
+An end-to-end Machine Learning Regression project that predicts residential house prices based on property characteristics such as area, bedrooms, bathrooms, location, furnishing status, parking availability, property age, and nearby amenities.
 
----
-
-## 📌 Project Overview
-
-This application predicts the estimated price of a house based on multiple property features such as:
-
-- Area in square feet
-- Number of bedrooms
-- Number of bathrooms
-- House age
-- Number of floors
-- Parking spaces
-- Distance from the city centre
-- Location type
-
-The model is trained using a sample housing dataset and displayed through an interactive Streamlit interface.
+The project demonstrates the complete machine learning workflow—from data preprocessing and feature engineering to model training, evaluation, and deployment using Streamlit.
 
 ---
 
-## 🚀 Features
+# 📌 Business Problem
 
-- Interactive and user-friendly Streamlit interface
-- House price prediction in Indian Rupees
-- Multiple Linear Regression model
-- Numerical and categorical feature handling
-- Missing-value preprocessing
-- Feature scaling
-- One-hot encoding for location
-- Model performance evaluation
-- R² Score
-- Mean Absolute Error
-- Root Mean Squared Error
-- Actual vs Predicted price visualization
-- Dataset preview and statistical summary
+Accurately estimating house prices is one of the biggest challenges in the real estate industry. Buyers often overpay, sellers struggle to price their properties correctly, and agents rely heavily on manual market analysis.
+
+This project builds a Machine Learning model that predicts the estimated selling price of a house using its features, helping users make more informed pricing decisions.
 
 ---
 
-## 🧠 Machine Learning Algorithm
+# 🎯 Project Objectives
 
-The project uses **Multiple Linear Regression**.
-
-The general equation is:
-
-```text
-Y = b₀ + b₁X₁ + b₂X₂ + b₃X₃ + ... + bₙXₙ
-```
-
-Where:
-
-- `Y` = Predicted house price
-- `b₀` = Intercept
-- `b₁, b₂, ... bₙ` = Model coefficients
-- `X₁, X₂, ... Xₙ` = House features
-
-The model learns how each feature contributes to the final house price.
+* Predict house prices using supervised machine learning.
+* Compare multiple regression algorithms.
+* Build a reusable preprocessing pipeline.
+* Deploy the trained model through an interactive Streamlit application.
+* Demonstrate an end-to-end ML workflow suitable for portfolio and interviews.
 
 ---
 
-## 🛠️ Technologies Used
+# 🛠️ Tech Stack
 
-- Python
-- Streamlit
-- Pandas
-- NumPy
-- Scikit-learn
-- HTML and CSS for Streamlit styling
+* *Python*
+* *Pandas*
+* *NumPy*
+* *Scikit-learn*
+* *Matplotlib*
+* *Joblib*
+* *Streamlit*
 
 ---
 
-## 📁 Project Structure
+# 📂 Project Structure
 
-```text
-house_price_prediction_app/
+text
+house-price-prediction/
 │
-├── app.py
-├── house_data.csv
+├── app.py                     # Streamlit Application
 ├── requirements.txt
-└── README.md
-```
+├── README.md
+├── .gitignore
+│
+├── data/
+│   └── house_prices.csv
+│
+├── models/
+│   ├── house_price_model.joblib
+│   └── metrics.json
+│
+├── src/
+│   ├── train.py
+│   └── eda.py
+│
+├── images/
+│
+└── notebooks/
 
-### File Description
-
-| File | Description |
-|---|---|
-| `app.py` | Main Streamlit application |
-| `house_data.csv` | Sample dataset used for training |
-| `requirements.txt` | Required Python libraries |
-| `README.md` | Project documentation |
-
----
-
-## ⚙️ Installation and Setup
-
-### 1. Download or Clone the Project
-
-Download the project folder or clone the repository.
-
-```bash
-git clone <your-repository-url>
-```
-
-Move inside the project folder:
-
-```bash
-cd house_price_prediction_app
-```
 
 ---
 
-### 2. Create a Virtual Environment
+# 📊 Dataset
 
-For Windows:
+The dataset contains property-level information including:
 
-```bash
+* Area (Square Feet)
+* Bedrooms
+* Bathrooms
+* Stories
+* Parking Spaces
+* Property Age
+* Distance from City
+* Location Type
+* Furnishing Status
+* Main Road Access
+* Guest Room
+* Basement
+* Air Conditioning
+* Preferred Area
+* House Price (Target)
+
+> *Note:* This repository currently uses a synthetic dataset generated for portfolio purposes. The project can be trained on any real housing dataset with the same schema.
+
+---
+
+# ⚙️ Machine Learning Pipeline
+
+### 1. Data Loading
+
+* Load housing dataset
+* Inspect missing values
+* Verify data types
+
+### 2. Data Preprocessing
+
+#### Numerical Features
+
+* Median Imputation
+* Standard Scaling
+
+#### Categorical Features
+
+* Most Frequent Imputation
+* One-Hot Encoding
+
+---
+
+### 3. Train-Test Split
+
+* 80% Training
+* 20% Testing
+
+---
+
+### 4. Model Training
+
+The following regression models are trained and compared:
+
+* Linear Regression
+* Random Forest Regressor
+* Gradient Boosting Regressor
+
+---
+
+### 5. Model Evaluation
+
+Evaluation Metrics:
+
+* Mean Absolute Error (MAE)
+* Root Mean Squared Error (RMSE)
+* R² Score
+
+The best-performing model is automatically saved for prediction.
+
+---
+
+### 6. Model Deployment
+
+The trained model is deployed using *Streamlit*, allowing users to enter property details and receive an estimated house price instantly.
+
+---
+
+# 🚀 How to Run
+
+## Clone Repository
+
+bash
+git clone https://github.com/yourusername/house-price-prediction.git
+
+
+## Navigate
+
+bash
+cd house-price-prediction
+
+
+## Create Virtual Environment
+
+bash
 python -m venv venv
+
+
+## Activate Environment
+
+### Windows
+
+bash
 venv\Scripts\activate
-```
 
-For macOS or Linux:
 
-```bash
-python3 -m venv venv
+### Linux / macOS
+
+bash
 source venv/bin/activate
-```
 
----
 
-### 3. Install Required Libraries
+## Install Dependencies
 
-```bash
+bash
 pip install -r requirements.txt
-```
 
----
 
-### 4. Run the Streamlit Application
+## Train Model
 
-```bash
+bash
+python src/train.py
+
+
+## Launch Streamlit App
+
+bash
 streamlit run app.py
-```
 
-The application will open automatically in your browser.
-
-The default local address is usually:
-
-```text
-http://localhost:8501
-```
 
 ---
 
-## 📊 Dataset Columns
+# 📈 Model Performance
 
-| Column | Description |
-|---|---|
-| `Area_sqft` | Total house area in square feet |
-| `Bedrooms` | Number of bedrooms |
-| `Bathrooms` | Number of bathrooms |
-| `House_Age` | Age of the house in years |
-| `Floors` | Number of floors |
-| `Parking_Spaces` | Number of parking spaces |
-| `Distance_from_City_km` | Distance from city centre in kilometres |
-| `Location` | Urban, suburban, or rural |
-| `Price` | Actual house price |
+The training script automatically compares multiple regression algorithms and saves:
 
----
+* Best Performing Model
+* MAE
+* RMSE
+* R² Score
 
-## 🔄 Project Workflow
+Results are stored inside:
 
-```text
-Load Dataset
-      ↓
-Separate Features and Target
-      ↓
-Handle Missing Values
-      ↓
-Scale Numerical Features
-      ↓
-Encode Categorical Features
-      ↓
-Split Data into Training and Testing Sets
-      ↓
-Train Multiple Linear Regression Model
-      ↓
-Evaluate Model Performance
-      ↓
-Take User Input
-      ↓
-Predict House Price
-```
+text
+models/metrics.json
+
 
 ---
 
-## 📈 Model Evaluation Metrics
+# 💻 Streamlit Features
 
-The application evaluates the model using:
-
-### R² Score
-
-Measures how much variation in house prices is explained by the model.
-
-- Closer to `1` means better performance
-- Closer to `0` means weaker performance
-
-### Mean Absolute Error
-
-Shows the average absolute difference between actual and predicted prices.
-
-### Root Mean Squared Error
-
-Penalizes larger prediction errors more strongly than MAE.
+* Interactive User Interface
+* Property Details Form
+* Real-Time Price Prediction
+* Automatic Model Loading
+* Clean Dashboard Layout
 
 ---
 
-## 🖥️ Application Sections
+# 📚 Skills Demonstrated
 
-### 1. Price Prediction
-
-Users enter property information and receive an estimated house price.
-
-### 2. Model Performance
-
-Displays:
-
-- R² Score
-- Mean Absolute Error
-- Root Mean Squared Error
-- Actual vs Predicted price chart
-- Sample test predictions
-
-### 3. Dataset
-
-Displays:
-
-- Housing dataset
-- Number of records
-- Input features
-- Summary statistics
+* Data Cleaning
+* Feature Engineering
+* Data Preprocessing
+* Machine Learning
+* Regression Modeling
+* Model Comparison
+* Model Evaluation
+* Pipeline Creation
+* Model Serialization
+* Streamlit Deployment
+* Python Programming
 
 ---
 
-## 📝 Example Input
+# 🔮 Future Improvements
 
-```text
-Area: 1800 sq. ft.
-Bedrooms: 3
-Bathrooms: 2
-House Age: 5 years
-Floors: 2
-Parking Spaces: 1
-Distance from City Centre: 8 km
-Location: Urban
-```
-
-The application processes these values and returns an estimated property price.
+* Train using a real housing dataset.
+* Hyperparameter tuning with GridSearchCV.
+* SHAP Explainability for model interpretation.
+* Feature Importance Visualization.
+* XGBoost and CatBoost integration.
+* Model deployment on Streamlit Community Cloud.
+* Docker containerization.
+* Prediction logging using MySQL.
 
 ---
 
-## ⚠️ Disclaimer
+# 📸 Project Screenshots
 
-This project is created for educational and demonstration purposes.
+You can add screenshots here after running the application.
 
-The predicted price may not represent the actual market value of a property. Real house prices can also depend on:
 
-- Exact neighbourhood
-- Construction quality
-- Market demand
-- Nearby amenities
-- Legal status
-- Property condition
-- Economic conditions
+images/homepage.png
+
+images/prediction.png
+
+images/result.png
+
 
 ---
 
-## 🔮 Future Improvements
+# 🤝 Contributing
 
-- Use a real-world housing dataset
-- Add Ridge and Lasso Regression
-- Compare multiple machine learning models
-- Add feature importance analysis
-- Add user dataset upload
-- Save trained model using Joblib
-- Add city and neighbourhood selection
-- Deploy the application on Streamlit Community Cloud
+Contributions, suggestions, and improvements are always welcome.
+
+If you find this project useful, consider giving it a ⭐ on GitHub.
 
 ---
 
-## 👩‍💻 Author
+# 👨‍💻 Author
 
-**Harshpreet Kaur**
+*Harshpreet kaur*
 
-Machine Learning and Data Analytics Project
+Aspiring Data Analyst | Machine Learning Enthusiast | Python | SQL | Power BI
 
 ---
 
-## ⭐ Support
+## ⭐ If you found this project helpful, don't forget to star the repository.
 
-If you found this project useful, consider giving the repository a star.
+## Author
+
+*Harshpreet kaur*  
+Aspiring Data Analyst | Python | SQL | Power BI | Machine Learning
